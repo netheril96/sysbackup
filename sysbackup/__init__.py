@@ -36,6 +36,7 @@ from sysbackup.domain import (
     VerifyMode,
     VerifyState,
 )
+from sysbackup.retention import plan_gfs_prune
 
 __version__ = "0.1.0"
 
@@ -74,4 +75,5 @@ __all__ = [
     "__version__",
     "load_config",
     "parse_config_bytes",
+    "plan_gfs_prune",
 ]
