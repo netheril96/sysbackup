@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import posixpath
 import re
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from enum import Enum
 from pathlib import Path, PurePosixPath
-from typing import Literal
+from typing import Literal, Protocol
 from zoneinfo import ZoneInfo
 
 # ---------------------------------------------------------------------------
@@ -278,6 +279,32 @@ def _validate_exclude_pattern(pattern: str) -> None:
         )
     if ".." in PurePosixPath(pattern).parts:
         raise ConfigError(f"exclude pattern must not contain '..': {pattern!r}")
+
+
+@dataclass(frozen=True)
+class CommandResult:
+    """Captured output and exit status from an external subprocess."""
+
+    returncode: int
+    stdout: bytes
+    stderr: bytes
+
+
+class CommandRunner(Protocol):
+    """Narrow subprocess execution seam for external commands."""
+
+    def run(
+        self,
+        argv: Sequence[str],
+        *,
+        env: Mapping[str, str] | None = None,
+    ) -> CommandResult:
+        """Execute argv without a shell, merging optional env onto os.environ.
+
+        ``env`` acts as an overlay on top of the inherited process environment
+        (preserving ``PATH`` and other standard variables unless overridden).
+        """
+        ...
 
 
 @dataclass(frozen=True)
