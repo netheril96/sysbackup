@@ -37,6 +37,12 @@ from sysbackup.domain import (
     VerifyState,
 )
 from sysbackup.retention import plan_gfs_prune
+from sysbackup.state import (
+    load_verify_state,
+    parse_verify_state_bytes,
+    save_verify_state,
+    serialize_verify_state,
+)
 
 __version__ = "0.1.0"
 
@@ -74,6 +80,10 @@ __all__ = [
     "VerifyState",
     "__version__",
     "load_config",
+    "load_verify_state",
     "parse_config_bytes",
+    "parse_verify_state_bytes",
     "plan_gfs_prune",
+    "save_verify_state",
+    "serialize_verify_state",
 ]
