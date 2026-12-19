@@ -1,0 +1,14 @@
+FROM docker.io/library/debian:trixie-slim
+
+RUN DEBIAN_FRONTEND=noninteractive apt-get update && \
+    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        python3 \
+        rsync \
+        acl \
+        attr \
+        libcap2-bin \
+        git \
+        systemd \
+        systemd-sysv \
+        procps && \
+    rm -rf /var/lib/apt/lists/*

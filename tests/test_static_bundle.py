@@ -21,7 +21,9 @@ def _iter_repo_text_files() -> list[Path]:
     for path in sorted(REPO_ROOT.rglob("*")):
         if any(part in _IGNORED_DIRS for part in path.parts):
             continue
-        if path.is_file() and (path.suffix in _TEXT_SUFFIXES or path.name == ".gitignore"):
+        if path.is_file() and (
+            path.suffix in _TEXT_SUFFIXES or path.name in {".gitignore", "Containerfile"}
+        ):
             files.append(path)
     return files
 

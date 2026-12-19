@@ -13,6 +13,9 @@ dependencies = []
 pythonpath = ["."]
 addopts = ["--strict-markers"]
 filterwarnings = ["error"]
+markers = [
+    "podman: rootless Podman Debian 13 + XFS E2E integration tests",
+]
 
 [tool.basedpyright]
 pythonVersion = "3.13"
