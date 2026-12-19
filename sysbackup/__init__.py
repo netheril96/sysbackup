@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from sysbackup.config import load_config, parse_config_bytes
 from sysbackup.domain import (
     EXIT_CONFIG,
     EXIT_ERROR,
@@ -71,4 +72,6 @@ __all__ = [
     "VerifyMode",
     "VerifyState",
     "__version__",
+    "load_config",
+    "parse_config_bytes",
 ]

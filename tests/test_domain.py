@@ -458,6 +458,25 @@ class TestBackupConfig:
         with pytest.raises(ConfigError):
             _make_config(dest_root=bad_root)
 
+    @pytest.mark.parametrize(
+        ("source_root", "dest_root"),
+        [
+            (Path("/ext/backup"), Path("/ext/backup")),
+            (Path("/var/lib/app"), Path("/var/lib")),
+            (Path("/var/lib/app"), Path("/")),
+        ],
+    )
+    def test_dest_root_equal_or_ancestor_of_source_root_rejected(
+        self, source_root: Path, dest_root: Path
+    ) -> None:
+        with pytest.raises(ConfigError, match="equal or be an ancestor"):
+            _make_config(source_root=source_root, dest_root=dest_root)
+
+    def test_sibling_prefix_source_and_dest_accepted(self) -> None:
+        cfg = _make_config(source_root=Path("/var/lib2"), dest_root=Path("/var/lib"))
+        assert cfg.source_root == Path("/var/lib2")
+        assert cfg.dest_root == Path("/var/lib")
+
     def test_empty_excludes_rejected(self) -> None:
         with pytest.raises(ConfigError, match="at least one"):
             _make_config(excludes=())

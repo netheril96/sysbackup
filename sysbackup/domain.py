@@ -294,6 +294,11 @@ class BackupConfig:
     def __post_init__(self) -> None:
         _validate_config_root(self.source_root, label="source_root")
         _validate_config_root(self.dest_root, label="dest_root")
+        if self.source_root.is_relative_to(self.dest_root):
+            raise ConfigError(
+                f"dest_root ({self.dest_root}) must not equal or be an ancestor of "
+                f"source_root ({self.source_root})"
+            )
         if type(self.verify_weekday) is not int or not (0 <= self.verify_weekday <= 6):
             raise ConfigError(
                 f"verify_weekday must be an integer in 0..6, got {self.verify_weekday!r}"

@@ -1,0 +1,32 @@
+# Generic Debian root backup configuration (XFS CoW reflinks + GFS retention)
+
+[paths]
+source_root = "/"
+dest_root = "/ext/Backup/debian-root"
+
+[retention]
+daily = 7
+weekly = 4
+monthly = 6
+timezone = "Asia/Shanghai"
+
+[verify]
+# Python weekday numbering: 0 = Monday .. 6 = Sunday
+weekday = 6
+
+[rsync]
+# Generic Approach A excludes (ephemeral OS/package/container/cache state).
+# Note: /usr/** (except /usr/local/** and dpkg-verified modified files) and
+# /var/backups/system-state/*** are managed automatically by sysbackup.
+excludes = [
+    "/var/cache/***",
+    "/var/log/***",
+    "/var/tmp/***",
+    "/var/lib/apt/***",
+    "/var/lib/dpkg/***",
+    "/var/lib/swcatalog/***",
+    "/var/lib/containers/***",
+    "/var/lib/systemd/coredump/***",
+    "/lost+found",
+    "**/__pycache__/***",
+]
