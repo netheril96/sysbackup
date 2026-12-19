@@ -271,7 +271,8 @@ def _validate_config_root(path: Path, *, label: str) -> None:
         raise ConfigError(f"{label} must not contain '..' traversal segments: {raw!r}")
 
 
-def _validate_exclude_pattern(pattern: str) -> None:
+def validate_exclude_pattern(pattern: str) -> None:
+    """Validate a single rsync exclude pattern from configuration."""
     _validate_path_string(pattern, label="exclude pattern", error_cls=ConfigError)
     if not pattern or pattern != pattern.strip():
         raise ConfigError(
@@ -333,4 +334,4 @@ class BackupConfig:
         if not self.excludes:
             raise ConfigError("excludes must contain at least one pattern")
         for pattern in self.excludes:
-            _validate_exclude_pattern(pattern)
+            validate_exclude_pattern(pattern)

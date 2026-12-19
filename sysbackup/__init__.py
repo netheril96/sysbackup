@@ -38,6 +38,11 @@ from sysbackup.domain import (
     VerifyMode,
     VerifyState,
 )
+from sysbackup.filters import (
+    build_rsync_filters,
+    escape_rsync_literal,
+    render_rsync_filter_file,
+)
 from sysbackup.manifests import (
     SnapshotManifests,
     SubprocessSystemProbe,
@@ -95,14 +100,17 @@ __all__ = [
     "VerifyMode",
     "VerifyState",
     "__version__",
+    "build_rsync_filters",
     "decide_verify",
     "detect_usr_merge_prefixes",
+    "escape_rsync_literal",
     "load_config",
     "load_verify_state",
     "parse_config_bytes",
     "parse_dpkg_verify",
     "parse_verify_state_bytes",
     "plan_gfs_prune",
+    "render_rsync_filter_file",
     "save_verify_state",
     "serialize_verify_state",
     "write_snapshot_manifests",
