@@ -1,0 +1,24 @@
+[Unit]
+Description=Daily Debian system customization backup (XFS CoW)
+After=local-fs.target etckeeper.service
+
+[Service]
+Type=oneshot
+TimeoutStartSec=1h
+Nice=10
+IOSchedulingClass=idle
+Environment=PYTHONPATH=/usr/local/lib/sysbackup
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 -sP -m sysbackup --config /etc/sysbackup/config.toml
+
+# Conservative sandboxing (guaranteed safe with rsync -aAXH / cp --reflink / dpkg)
+PrivateNetwork=true
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/ext/Backup/debian-root
+ProtectKernelTunables=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+RestrictRealtime=true
+LockPersonality=true
