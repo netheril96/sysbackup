@@ -53,6 +53,14 @@ from sysbackup.manifests import (
     write_snapshot_manifests,
 )
 from sysbackup.retention import plan_gfs_prune
+from sysbackup.snapshot import (
+    BackupEngine,
+    BackupLock,
+    BackupRunResult,
+    DryRunReport,
+    SubprocessRunner,
+    safe_rmtree,
+)
 from sysbackup.state import (
     load_verify_state,
     parse_verify_state_bytes,
@@ -76,11 +84,15 @@ __all__ = [
     "VERIFY_STATE_FILENAME",
     "VERIFY_STATE_SCHEMA_VERSION",
     "BackupConfig",
+    "BackupEngine",
     "BackupError",
+    "BackupLock",
+    "BackupRunResult",
     "CommandError",
     "CommandResult",
     "CommandRunner",
     "ConfigError",
+    "DryRunReport",
     "IntegrityError",
     "LockBusyError",
     "ParseError",
@@ -93,6 +105,7 @@ __all__ = [
     "SnapshotId",
     "SnapshotManifests",
     "StateError",
+    "SubprocessRunner",
     "SubprocessSystemProbe",
     "SystemProbe",
     "VerifiedChange",
@@ -111,6 +124,7 @@ __all__ = [
     "parse_verify_state_bytes",
     "plan_gfs_prune",
     "render_rsync_filter_file",
+    "safe_rmtree",
     "save_verify_state",
     "serialize_verify_state",
     "write_snapshot_manifests",
